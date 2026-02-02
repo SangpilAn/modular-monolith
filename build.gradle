@@ -1,0 +1,52 @@
+plugins {
+    id 'org.springframework.boot' version '4.0.2' apply false
+    id 'io.spring.dependency-management' version '1.1.7' apply false
+}
+
+allprojects {
+    group = 'io.dapsimni'
+    version = '0.1.0-SNAPSHOT'
+    description = 'shop-modular-monolith'
+
+    repositories {
+        mavenCentral()
+    }
+}
+
+subprojects {
+    // 모든 모듈 JDK 21 고정
+    plugins.withId('java') {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
+    }
+    plugins.withId('java-library') {
+        java {
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
+        }
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+
+    pluginManager.withPlugin('java') {
+        dependencies {
+            testImplementation platform('org.junit:junit-bom:5.13.4')
+            testImplementation 'org.junit.jupiter:junit-jupiter'
+            testImplementation 'com.tngtech.archunit:archunit-junit5:1.4.1'
+        }
+    }
+
+    pluginManager.withPlugin('java-library') {
+        dependencies {
+            testImplementation platform('org.junit:junit-bom:5.13.4')
+            testImplementation 'org.junit.jupiter:junit-jupiter'
+            testImplementation 'com.tngtech.archunit:archunit-junit5:1.4.1'
+        }
+    }
+}

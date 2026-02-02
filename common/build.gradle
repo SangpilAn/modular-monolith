@@ -1,0 +1,8 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    // 공통 유틸/에러/공통 타입 정도만
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}

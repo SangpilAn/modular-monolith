@@ -1,0 +1,12 @@
+plugins {
+    id 'java-library'
+}
+
+dependencies {
+    api project(':common')
+
+    // 예: 비밀번호 해시/검증 등을 Security crypto에 기대고 싶을 때(선택)
+    // implementation 'org.springframework.security:spring-security-crypto'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+}
